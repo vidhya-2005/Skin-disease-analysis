@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DermAI - Skin Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">Derm<span>AI</span></div>
+        
+    </div>
+
+    <main class="content">
+        <header>
+            <h1>Skin Disease Analysis</h1>
+            <div class="user-badge">Local Mode</div>
+        </header>
+
+        <div class="grid">
+            <div class="glass-card upload-container">
+                <div class="upload-box" id="dropZone">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Upload Image</h3>
+                    <p>Drag and drop or click to browse</p>
+                    <input type="file" id="fileInput" hidden accept="image/*">
+                </div>
+                <div id="previewContainer" style="display:none;">
+                    <img id="imagePreview" src="" alt="Preview">
+                </div>
+                <button id="analyzeBtn" class="btn-primary" disabled>Analyze Pattern</button>
+            </div>
+
+            <div class="glass-card results-container" id="resultsArea">
+                <h3>Analysis Output</h3>
+                <div id="statusMessage">Waiting for upload...</div>
+                <div id="predictionResult" style="display:none;">
+                    <div class="diagnosis-label" id="diagnosis">Condition Name</div>
+                    <div class="confidence-wrap">
+                        <span>Confidence</span>
+                        <div class="progress-bg"><div id="confidenceBar" class="progress-fill"></div></div>
+                        <span id="confidenceValue">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
